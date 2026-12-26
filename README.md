@@ -11,6 +11,16 @@ Built with FastAPI, MySQL and plain JavaScript. All customers and orders are inv
 
 The live version runs on Vercel, with the data in TiDB Cloud, a MySQL-compatible database.
 
+## Screenshots
+
+All of Romania: key figures, sales by county and the top 10 counties.
+
+![Dashboard overview with four key figures, a map of Romania colored by sales and the top 10 counties](screenshots/dashboard-overview.png)
+
+Filtered by county: after a click on Cluj, the figures and the daily chart show only that county.
+
+![Dashboard filtered by Cluj, with the county's figures and its sales by day](screenshots/dashboard-cluj.png)
+
 ## What it shows
 
 - total sales, orders, average order and active customers
