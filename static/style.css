@@ -1,0 +1,73 @@
+:root { --ink: #17181a; --muted: #5f6368; --line: #e4e6ea; --blue: #247de0; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto; padding: 28px 30px; max-width: 1240px;
+  background: #f6f7f9; color: var(--ink);
+  font: 14px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0; font-size: 15px; font-weight: 600; }
+p { margin: 2px 0 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.muted { color: var(--muted); }
+.error { padding: 12px 16px; margin-bottom: 14px; background: #fdecea; border-radius: 8px; }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.period { display: flex; align-items: center; gap: 14px; }
+#clear { padding: 5px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+
+.card { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.figures b { display: block; font-size: 25px; font-weight: 600; }
+.middle { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin: 14px 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.switch { display: flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.switch button { padding: 5px 10px; border: 0; background: #fff; font-size: 12px; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* map */
+#map { display: block; width: 100%; margin: 10px 0; }
+#map path.county { stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; cursor: pointer; outline: none; }
+#map path.county:hover, #map path.county:focus-visible { stroke: var(--ink); }
+#map path.county.selected { stroke: var(--ink); stroke-width: 3; }
+#map text { font-size: 14px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#map text.callout { text-anchor: start; }
+#map .leader { fill: none; stroke: var(--ink); pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+.legend i { display: inline-block; width: 14px; height: 10px; margin-right: 5px; border-radius: 2px; }
+
+/* top 10 */
+.top-card { display: flex; flex-direction: column; }
+#top10 { flex: 1; display: flex; flex-direction: column; justify-content: space-around; margin-top: 10px; }
+.row { display: grid; grid-template-columns: 105px 1fr; align-items: center; gap: 6px; width: 100%;
+       padding: 6px 4px; border: 0; border-radius: 6px; background: none; text-align: left; }
+.row:hover, .row.selected { background: #eef3fa; }
+.row .bar { display: flex; align-items: center; gap: 7px; padding-right: 48px; }
+.row i { flex: none; height: 11px; background: var(--blue); border-radius: 0 4px 4px 0; }
+
+/* sales by day */
+#daily { position: relative; height: 200px; margin: 28px 0 22px 40px; }
+.grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.grid span { position: absolute; right: 100%; top: -9px; padding-right: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.days { position: absolute; inset: 0; display: flex; }
+.day { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; outline-offset: -2px; }
+.day i { width: 52%; max-width: 24px; background: var(--blue); border-radius: 4px 4px 0 0; }
+.day:hover i { background: #1a64be; }
+.day span { position: absolute; top: 100%; padding-top: 5px; font-size: 11px; color: var(--muted); }
+.day b { position: absolute; font-size: 12px; margin-bottom: 3px; }
+
+#tooltip { position: fixed; z-index: 1; padding: 7px 10px; background: #fff; border: 1px solid var(--line);
+           border-radius: 7px; box-shadow: 0 3px 12px #0002; pointer-events: none; font-size: 12px; }
+#tooltip b { display: block; font-size: 14px; }
+footer { margin-top: 14px; font-size: 12px; }
+
+@media (max-width: 800px) {
+  body { padding: 16px; }
+  .figures { grid-template-columns: 1fr 1fr; }
+  .figures b { font-size: 20px; }
+  .middle { grid-template-columns: 1fr; }
+  #map text { font-size: 20px; }
+  .day:nth-child(even) span { display: none; }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romania Sales Map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Romania Sales Map</h1>
+      <p class="muted">Orders by customer county · sample data</p>
+    </div>
+    <div class="period">
+      <button id="clear" hidden></button>
+      <strong>November 2026</strong>
+    </div>
+  </header>
+
+  <p id="error" class="error" hidden></p>
+
+  <section class="figures">
+    <div class="card"><span class="muted">Total sales</span><b id="total-sales">–</b></div>
+    <div class="card"><span class="muted">Orders</span><b id="orders">–</b></div>
+    <div class="card"><span class="muted">Average order</span><b id="average-order">–</b></div>
+    <div class="card"><span class="muted">Active customers</span><b id="active-customers">–</b></div>
+  </section>
+
+  <section class="middle">
+    <div class="card">
+      <div class="card-head">
+        <h2>Sales by county</h2>
+        <div class="switch">
+          <button data-metric="sales" aria-pressed="true">Total sales</button>
+          <button data-metric="per1000" aria-pressed="false">Per 1,000 people</button>
+        </div>
+      </div>
+      <svg id="map" viewBox="0 0 1000 730" role="group" aria-label="Map of Romania by county"></svg>
+      <div id="legend" class="legend muted"></div>
+    </div>
+    <div class="card top-card">
+      <h2>Top 10 counties</h2>
+      <p id="top-unit" class="muted"></p>
+      <div id="top10"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="daily-title">Sales by day, RON</h2>
+    <div id="daily"></div>
+  </section>
+
+  <footer class="muted">
+    Invented data. County borders: geoBoundaries (CC BY 4.0). Population: 2021 census.
+  </footer>
+
+  <div id="tooltip" hidden><b></b><span></span></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
