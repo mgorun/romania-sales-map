@@ -5,11 +5,30 @@ Click a county to filter the four figures and the sales-by-day chart. Click it a
 
 Built with FastAPI, MySQL and plain JavaScript. All customers and orders are invented.
 
-The page shows:
+## Live demo
+
+**[romania-sales-map.vercel.app](https://romania-sales-map.vercel.app)**
+
+The live version runs on Vercel, with the data in TiDB Cloud, a MySQL-compatible database.
+
+## What it shows
 
 - total sales, orders, average order and active customers
 - a map of the counties, colored by total sales or by sales per 1,000 people
 - the top 10 counties and the sales for each day
+
+## Sales per 1,000 people
+
+Big counties sell more partly because more people live there. To compare counties fairly, the map can also show sales relative to population:
+
+**sales × 1,000 ÷ population**
+
+| County | Sales (RON) | Population | Sales per 1,000 people |
+|---|---|---|---|
+| București | 141,670 | 1,716,983 | 82.5 RON |
+| Cluj | 83,171 | 679,141 | 122.5 RON |
+
+București sells more in total, but Cluj sells more for its population. The calculation is done in SQL, in `get_counties()` from `db.py`.
 
 ## Run it
 
@@ -35,8 +54,8 @@ You need Python 3.10+ and a local MySQL server.
 - `main.py`: the FastAPI app
 - `static/`: the page
 
-## Sources
+## Where the data comes from
 
-- Customers and orders: invented, no real people or sales
-- County borders: [geoBoundaries](https://www.geoboundaries.org) (ROU ADM1), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: coordinates rounded, county codes added
-- Population: 2021 census, from [Wikipedia](https://en.wikipedia.org/wiki/Counties_of_Romania)
+- **Customers and orders:** invented for this project, with a Python script that used random values. No real people or sales. The files are in `data/`.
+- **Population:** real, from the 2021 Romanian census, taken from [Wikipedia](https://en.wikipedia.org/wiki/Counties_of_Romania).
+- **County borders:** real, from [geoBoundaries](https://www.geoboundaries.org) (ROU ADM1), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: coordinates rounded, county codes added.
